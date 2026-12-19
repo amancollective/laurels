@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Laurels</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../shared/base.css">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <section id="login" class="login" hidden>
+    <img src="../logo.svg" alt="Laurels" class="logo-big" width="190" height="41">
+    <form id="login-form" class="card">
+      <h1>Sign in</h1>
+      <p id="login-lead" class="quiet">Enter the dashboard password.</p>
+      <label>Password <input id="login-password" type="password" autocomplete="current-password" required></label>
+      <p id="login-error" class="error" hidden></p>
+      <button class="btn primary">Sign in</button>
+    </form>
+  </section>
+
+  <div id="dash" hidden>
+    <header class="top">
+      <img src="../logo.svg" alt="Laurels" class="logo" width="130" height="28">
+      <nav id="tabs" aria-label="Dashboard">
+        <a href="#overview" data-tab="overview">Overview</a>
+        <a href="#kudos" data-tab="kudos">Kudos</a>
+        <a href="#rewards" data-tab="rewards">Rewards <span id="requests" class="pill" hidden></span></a>
+        <a href="#settings" data-tab="settings">Settings</a>
+      </nav>
+      <button id="logout" class="btn small" hidden>Sign out</button>
+    </header>
+    <p id="demo-note" class="banner" hidden>This is a demo with a made-up team. Nothing here is saved. <a href="https://github.com/amancollective/laurels#install-it">Install Laurels</a> to use it with your Slack.</p>
+    <p id="setup-note" class="banner warn" hidden>Laurels isn't connected to Slack yet. <a href="#settings">Set it up</a> in a few minutes.</p>
+
+    <main>
+      <section id="overview" class="tab" hidden>
+        <div class="intro"><h1 id="ov-title">This month</h1><p class="quiet" id="ov-lead"></p></div>
+        <div class="stats">
+          <div class="card stat"><b id="st-kudos">0</b><span>kudos</span></div>
+          <div class="card stat"><b id="st-givers">0</b><span>people gave kudos</span></div>
+          <div class="card stat"><b id="st-recipients">0</b><span>people were thanked</span></div>
+          <div class="card stat"><b id="st-points">0</b><span>points given</span></div>
+        </div>
+        <div class="two">
+          <div class="card"><h2>Most thanked</h2><ol id="board" class="board"></ol></div>
+          <div class="card"><h2>Values</h2><div id="values" class="bars"></div></div>
+        </div>
+        <div class="card quiet-card"><h2>Not thanked in 60 days</h2><p class="hint">People who have given or got kudos before, and haven't been thanked lately. Worth a look, not a ranking.</p><p id="quiet-list" class="quiet"></p></div>
+      </section>
+
+      <section id="kudos" class="tab" hidden>
+        <div class="intro split"><div><h1>Kudos</h1><p class="quiet">Everything posted, newest first.</p></div><a id="csv" class="btn" href="../api/kudos.csv">Download all as a spreadsheet</a></div>
+        <div id="feed" class="feed"></div>
+      </section>
+
+      <section id="rewards" class="tab" hidden>
+        <div class="intro"><h1>Rewards</h1><p class="quiet">What people can ask for with their points. Laurels keeps track; you hand out the rewards yourselves.</p></div>
+        <div class="two">
+          <form id="rewards-form" class="card form">
+            <h2>Rewards</h2>
+            <div id="reward-rows" class="reward-rows"></div>
+            <div class="row"><button type="button" id="add-reward" class="btn small">Add a reward</button><button class="btn primary">Save rewards</button></div>
+            <p id="rewards-error" class="error" hidden></p>
+          </form>
+          <div class="card"><h2>Requests</h2><div id="redemptions" class="redemptions"></div></div>
+        </div>
+      </section>
+
+      <section id="settings" class="tab" hidden>
+        <div class="intro"><h1>Settings</h1></div>
+        <div class="card steps" id="slack-setup">
+          <h2>Connect Slack</h2>
+          <ol>
+            <li><a id="manifest" class="btn small" href="../api/slack/manifest">Download the app manifest</a> It already has this server's address: <code id="base-url"></code></li>
+            <li>In Slack, go to <a href="https://api.slack.com/apps?new_app=1" target="_blank" rel="noopener">api.slack.com/apps</a>, choose <b>Create New App</b>, then <b>From a manifest</b>, pick your workspace and paste the manifest.</li>
+            <li>Choose <b>Install to Workspace</b> and allow it.</li>
+            <li>Copy the <b>Bot User OAuth Token</b> (under OAuth &amp; Permissions) and the <b>Signing Secret</b> (under Basic Information) into the boxes below.</li>
+          </ol>
+          <form id="slack-form" class="form">
+            <label>Bot token <input name="token" type="password" autocomplete="off" placeholder="xoxb-..."></label>
+            <label>Signing secret <input name="signingSecret" type="password" autocomplete="off"></label>
+            <p id="slack-state" class="mute"></p>
+            <div class="row"><button class="btn primary">Save</button><button type="button" id="slack-test" class="btn">Test the connection</button></div>
+          </form>
+        </div>
+        <form id="settings-form" class="card form">
+          <h2>How kudos work</h2>
+          <label>Company values <span class="hint">People add them as hashtags, like #teamwork. Separate them with spaces.</span><input name="values" maxlength="400"></label>
+          <label class="check"><input type="checkbox" name="requireValue"> <span>Every kudos needs a value</span></label>
+          <label class="check"><input type="checkbox" name="pointsOn"> <span>People can give points with kudos</span></label>
+          <label>Points each person can give a month <input name="allowance" type="number" min="0" max="10000"></label>
+          <label class="check"><input type="checkbox" name="notifyRecipients"> <span>Send people a direct message when they get kudos</span></label>
+          <label>Time zone <span class="hint">For the monthly allowance and the round-up, like Europe/London.</span><input name="timezone" maxlength="60"></label>
+          <h2>Weekly round-up</h2>
+          <label>Slack channel ID <span class="hint">In Slack, open the channel's details; the ID is at the bottom and starts with C. Leave empty for no round-up.</span><input name="channelId" maxlength="30" class="mono"></label>
+          <div class="row">
+            <label>Day <select name="day"><option value="1">Monday</option><option value="2">Tuesday</option><option value="3">Wednesday</option><option value="4">Thursday</option><option value="5">Friday</option><option value="6">Saturday</option><option value="0">Sunday</option></select></label>
+            <label>Hour <select name="hour" id="hour"></select></label>
+          </div>
+          <p id="settings-error" class="error" hidden></p>
+          <div class="row"><button class="btn primary">Save</button><button type="button" id="digest-preview" class="btn">Preview the round-up</button><button type="button" id="digest-send" class="btn">Post it now</button></div>
+          <pre id="digest-out" class="digest" hidden></pre>
+        </form>
+        <div class="card steps">
+          <h2>Microsoft Teams</h2>
+          <p class="quiet">Teams works through an outgoing webhook, which a team owner adds to one team at a time. People then write <code>@Laurels @Sam +5 for fixing the build</code> in a channel.</p>
+          <ol>
+            <li>In Teams, open the team, choose <b>Manage team</b>, then <b>Apps</b>, then <b>Create an outgoing webhook</b>.</li>
+            <li>Name it Laurels, and for the callback address use <code id="teams-url"></code></li>
+            <li>Copy the security token Teams shows into the box below.</li>
+          </ol>
+          <form id="teams-form" class="form">
+            <label>Security token <input name="token" type="password" autocomplete="off"></label>
+            <p id="teams-state" class="mute"></p>
+            <div><button class="btn primary">Save</button></div>
+          </form>
+        </div>
+      </section>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status" hidden></div>
+  <script src="app.js"></script>
+</body>
+</html>

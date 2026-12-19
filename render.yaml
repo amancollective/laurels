@@ -1,0 +1,28 @@
+# Lets "Deploy to Render" set up Laurels in a few clicks.
+# Kudos are kept on a small disk, which needs one of Render's paid plans: on the
+# free plan they would be lost each time the app restarts.
+services:
+  - type: web
+    name: laurels
+    runtime: node
+    plan: starter
+    buildCommand: echo "Nothing to build"
+    startCommand: node server.mjs
+    healthCheckPath: /health
+    disk:
+      name: laurels-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: HOST
+        value: 0.0.0.0
+      - key: LAURELS_PASSWORD
+        generateValue: true
+      - key: LAURELS_SECRET
+        generateValue: true
+      - key: LAURELS_DATA_DIR
+        value: /var/data
+      - key: LAURELS_TRUST_PROXY
+        value: "1"
+      - key: LAURELS_PUBLIC_URL
+        sync: false

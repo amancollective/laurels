@@ -1,0 +1,29 @@
+@font-face { font-family: 'Playfair Display'; src: url('fonts/playfair-display.woff2') format('woff2'); font-weight: 400 900; font-display: swap; }
+@font-face { font-family: 'Inter'; src: url('fonts/inter.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: 'JetBrains Mono'; src: url('fonts/jetbrains-mono-400.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+:root { --bg: #FFF8E6; --ink: #2B1D04; --body: #5E4A26; --line: #F0E3C2; --gold: #C88A12; --deep: #8A5C05; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 18px/1.6 'Inter', system-ui, sans-serif; }
+a { color: var(--deep); text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid #E0442E; outline-offset: 3px; }
+.top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; padding: 18px clamp(16px, 5vw, 56px); border-bottom: 1px solid var(--line); background: #fff; }
+.logo { height: 28px; width: auto; }
+.top nav { display: flex; gap: 22px; font-weight: 600; flex-wrap: wrap; }
+.top nav a { color: var(--ink); text-decoration: none; }
+.top nav a:hover { color: var(--deep); text-decoration: underline; }
+main { max-width: 1080px; margin: 0 auto; padding: 0 clamp(16px, 5vw, 56px); }
+section { padding: 44px 0; border-bottom: 1px solid var(--line); }
+section:last-child { border-bottom: 0; }
+h1, h2 { font-family: 'Playfair Display', Georgia, serif; font-weight: 700; line-height: 1.08; margin: 0 0 18px; }
+h1 { font-size: clamp(40px, 6.5vw, 68px); }
+h2 { font-size: 30px; }
+p, li { color: var(--body); max-width: 70ch; }
+b { color: var(--ink); }
+code { font-family: 'JetBrains Mono', monospace; font-size: .85em; background: #fff; border: 1px solid var(--line); border-radius: 6px; padding: 1px 6px; color: var(--ink); }
+ul { padding-left: 20px; display: grid; gap: 10px; }
+.hero { padding-top: 60px; }
+.cta { display: flex; flex-wrap: wrap; gap: 12px; margin: 28px 0 36px; }
+.btn { display: inline-block; padding: 12px 20px; border-radius: 10px; font-weight: 700; text-decoration: none; border: 1px solid #E5D3A6; color: var(--ink); background: #fff; }
+.btn.primary { background: var(--gold); border-color: var(--gold); }
+.shot { width: 100%; height: auto; border-radius: 16px; border: 1px solid var(--line); box-shadow: 0 20px 50px rgba(43, 29, 4, .12); }
+.foot { text-align: center; padding: 32px 16px; color: var(--body); font-size: 15px; border-top: 1px solid var(--line); }
